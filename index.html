@@ -40,7 +40,6 @@ a{color:#B3211E}a:hover{color:#7A1512}
 @keyframes drop{0%{opacity:0;transform:translateY(-90px) rotate(-6deg) scale(1.15)}60%{opacity:1;transform:translateY(6px) rotate(1deg) scale(1)}80%{transform:translateY(-2px) rotate(-.4deg)}100%{opacity:1;transform:none}}
 @keyframes bandIn{from{transform:translateX(-115%)}to{transform:translateX(0)}}
 @keyframes slam{0%{opacity:0;transform:scale(2.4)}70%{opacity:1;transform:scale(.96)}100%{opacity:1;transform:scale(1)}}
-@keyframes stampL{0%{opacity:0;transform:rotate(-16deg) scale(1.8)}70%{opacity:.95;transform:rotate(-6deg) scale(.94)}100%{opacity:.92;transform:rotate(-8deg) scale(1)}}
 @keyframes stamp{0%{opacity:0;transform:rotate(16deg) scale(1.8)}70%{opacity:.95;transform:rotate(6deg) scale(.94)}100%{opacity:.9;transform:rotate(8deg) scale(1)}}
 @keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,2px)}50%{transform:translate(2px,-2px)}75%{transform:translate(-1px,1px)}}
 @keyframes flash{0%{opacity:0}30%{opacity:.18}100%{opacity:0}}
@@ -870,7 +869,7 @@ a{color:#B3211E}a:hover{color:#7A1512}
 <template data-step="onSlide6">
 <div style="position: absolute; inset: 0; background: #000000">
   <!-- slide 5 sinks back and dims, like a desk under a lamp -->
-  <div style="position: absolute; inset: 0; animation: hide 0.01s 6.3s forwards">
+  <div style="position: absolute; inset: 0; animation: hide 0.01s 5.4s forwards">
     <div style="position: absolute; inset: 0; animation: shrinkBack 1.2s 0s both ease-out">
       <div style="width: 1600px; height: 900px; position: relative; overflow: hidden; background-color: #ECE1C8; background-image: radial-gradient(rgba(20,18,16,0.10) 1.2px, transparent 1.4px); background-size: 7px 7px; font-family: 'Oswald', sans-serif; color: #141210">
 
@@ -946,21 +945,16 @@ a{color:#B3211E}a:hover{color:#7A1512}
       <div style="font-family: 'Special Elite', monospace; font-size: 26px; letter-spacing: 3px; color: #141210; white-space: nowrap; animation: typing 0.6s 1.8s both steps(21)">TO: PRESIDENT KENNEDY</div>
     </div>
 
-    <!-- letter 1 is stamped accepted -->
-    <div style="position: absolute; left: 560px; top: 396px; border: 5px solid #141210; padding: 4px 18px; font-family: 'Special Elite', monospace; font-size: 34px; letter-spacing: 5px; color: #141210; background: rgba(243,235,216,0.85); animation: stampL 0.38s 2.55s both cubic-bezier(.3,1.4,.5,1)">ACCEPTED</div>
-
     <!-- letter 2 lands on top -->
-    <div style="position: absolute; left: 640px; top: 478px; width: 560px; height: 230px; padding: 30px 40px; background-color: #F3EBD8; background-image: radial-gradient(rgba(20,18,16,0.06) 1px, transparent 1.2px); background-size: 5px 5px; box-shadow: 14px 14px 0 rgba(0,0,0,0.6); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; animation: paperIn2 0.75s 3.0s both cubic-bezier(.2,.8,.3,1)">
+    <div style="position: absolute; left: 640px; top: 420px; width: 560px; height: 230px; padding: 30px 40px; background-color: #F3EBD8; background-image: radial-gradient(rgba(20,18,16,0.06) 1px, transparent 1.2px); background-size: 5px 5px; box-shadow: 14px 14px 0 rgba(0,0,0,0.6); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; animation: paperIn2 0.75s 2.5s both cubic-bezier(.2,.8,.3,1)">
       <div style="display: flex; justify-content: space-between; border-bottom: 3px double #141210; padding-bottom: 10px; font-family: 'Special Elite', monospace; font-size: 18px; letter-spacing: 3px"><span>LETTER 2</span><span style="color: #B3211E">27 OCTOBER 1962</span></div>
-      <div style="font-family: 'Special Elite', monospace; font-size: 30px; letter-spacing: 3px; color: #B3211E; white-space: nowrap; animation: typing 0.5s 3.75s both steps(14)">BLACK SATURDAY</div>
-      <div style="font-family: 'Special Elite', monospace; font-size: 26px; letter-spacing: 3px; color: #141210; white-space: nowrap; animation: typing 0.7s 4.35s both steps(23)">A SECOND, HARDER LETTER</div>
+      <div style="font-family: 'Special Elite', monospace; font-size: 30px; letter-spacing: 3px; color: #B3211E; white-space: nowrap; animation: typing 0.5s 3.25s both steps(14)">BLACK SATURDAY</div>
+      <div style="font-family: 'Special Elite', monospace; font-size: 26px; letter-spacing: 3px; color: #141210; white-space: nowrap; animation: typing 0.7s 3.85s both steps(23)">A SECOND, HARDER LETTER</div>
     </div>
-    <!-- letter 2 is stamped ignored -->
-    <div style="position: absolute; left: 990px; top: 664px; border: 5px solid #B3211E; padding: 6px 20px; font-family: 'Special Elite', monospace; font-size: 38px; letter-spacing: 5px; color: #B3211E; background: rgba(243,235,216,0.88); animation: stamp 0.38s 5.2s both cubic-bezier(.3,1.4,.5,1)">IGNORED</div>
   </div>
 
   <!-- slide 6 settles in -->
-  <div style="position: absolute; inset: 0; animation: settle 0.8s 5.9s both cubic-bezier(.2,.8,.3,1)">
+  <div style="position: absolute; inset: 0; animation: settle 0.8s 5.0s both cubic-bezier(.2,.8,.3,1)">
     <div style="width: 1600px; height: 900px; position: relative; overflow: hidden; background-color: #ECE1C8; background-image: radial-gradient(rgba(20,18,16,0.10) 1.2px, transparent 1.4px); background-size: 7px 7px; font-family: 'Oswald', sans-serif; color: #141210">
 
   <!-- the key passage from each letter -->
