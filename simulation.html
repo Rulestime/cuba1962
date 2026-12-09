@@ -84,7 +84,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
     <div class="n">Sound on · click or press Space to move through the briefing</div>
     <button type="button" id="jump2" class="mono" style="margin-top:14px;background:transparent;border:1px solid rgba(236,225,200,.4);color:rgba(236,225,200,.75);font-size:16px;letter-spacing:4px;padding:10px 20px;cursor:pointer">JUMP TO SCENARIO 2 ▸</button>
     <button type="button" id="jump3" class="mono" style="background:transparent;border:1px solid rgba(236,225,200,.4);color:rgba(236,225,200,.75);font-size:16px;letter-spacing:4px;padding:10px 20px;cursor:pointer">JUMP TO SCENARIO 3 ▸</button>
-    <button type="button" id="jump5" class="mono" style="background:transparent;border:1px solid rgba(236,225,200,.4);color:rgba(236,225,200,.75);font-size:16px;letter-spacing:4px;padding:10px 20px;cursor:pointer">JUMP TO SCENARIO 5 ▸</button>
+    <button type="button" id="jump5" class="mono" style="background:transparent;border:1px solid rgba(236,225,200,.4);color:rgba(236,225,200,.75);font-size:16px;letter-spacing:4px;padding:10px 20px;cursor:pointer">JUMP TO SCENARIO 4 ▸</button>
   </div>
 </div>
 <script>
@@ -94,8 +94,8 @@ const SND={"bell": "SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA
 const $=s=>document.querySelector(s);
 const fit=$('#fit'), scene=$('#scene'), sub=$('#sub'), bg=$('#bg');
 bg.style.backgroundImage=`url(${IMG.room})`;
-function scale(){const k=Math.min(innerWidth/1600,innerHeight/900);fit.style.transform=`scale(${k}) translate(-800px,-450px)`;}
-addEventListener('resize',scale);scale();
+function scale(){const vv=window.visualViewport,W=(vv&&vv.width)||document.documentElement.clientWidth||innerWidth,H=(vv&&vv.height)||document.documentElement.clientHeight||innerHeight;const k=Math.min(W/1600,H/900);fit.style.transform=`scale(${k}) translate(-800px,-450px)`;}
+addEventListener('resize',scale);addEventListener('orientationchange',()=>setTimeout(scale,250));if(window.visualViewport)visualViewport.addEventListener('resize',scale);addEventListener('load',scale);scale();
 
 /* ---------- sound ---------- */
 let actx=null,bufs={},muted=false,roomSrc=null,roomGain=null;
@@ -943,7 +943,7 @@ const REP3={
  D:{t:'LET THEM ALL THROUGH',v:'WEAK',dc:4,col:'var(--ink)',pts:['Kennedy had announced the quarantine on live TV. Not enforcing it would make his word worthless.','Dangerous cargo had already slipped in: the Aleksandrovsk, carrying nuclear warheads, reached Cuba before the quarantine took effect.','An empty threat invites Khrushchev to push again, in Cuba or in Berlin.'],sum:'No clash at sea, but the quarantine becomes a bluff.'}
 };
 
-/* ================= SCENARIO 5 ================= */
+/* ================= SCENARIO 4 (Black Saturday) ================= */
 const LINES5=[
  {who:'ROBERT McNAMARA',role:'Secretary of Defense',side:'r',tie:'#4b4a2a',say:'Mr. President, a U-2 has been shot down over eastern Cuba. Major Rudolf Anderson is dead.',v:'u2'},
  {who:'McGEORGE BUNDY',role:'National Security Adviser',side:'l',tie:'#7a1c1a',say:'And Moscow has broadcast a second letter. Now they want our missiles out of Turkey as well.',v:'turkey'},
@@ -1080,7 +1080,7 @@ const SC=[
  {num:1,intro:['THE WHITE HOUSE · CABINET ROOM','TUESDAY 16 OCTOBER 1962','YOU ARE PRESIDENT JOHN F. KENNEDY'],date:'16 OCT 1962 · 11:50',dshort:'16 OCT',q:'MISSILES FOUND',bgpos:'center',lines:LINES1,opts:OPTS1,out:{A:outA,B:outB,C:outC,D:outD},rep:REP1},
  {num:2,intro:['SCENARIO 2 · THE WHITE HOUSE','SUNDAY 21 OCTOBER 1962','THE QUARANTINE IS DECIDED. THE WORLD DOES NOT KNOW YET.'],date:'21 OCT 1962 · 14:30',dshort:'21 OCT',q:'HOW DOES THE WORLD FIND OUT?',bgpos:'20% 30%',lines:LINES2,opts:OPTS2,out:{A:out2A,B:out2B,C:out2C,D:out2D},rep:REP2},
  {num:3,intro:['SCENARIO 3 · THE WHITE HOUSE','WEDNESDAY 24 OCTOBER 1962','THE QUARANTINE STARTS AT 10:00. SOVIET SHIPS ARE NEARLY AT THE LINE.'],date:'24 OCT 1962 · 10:00',dshort:'24 OCT',q:'SHIPS AT THE LINE',dc0:2,bgpos:'75% 40%',lines:LINES3,opts:OPTS3,out:{A:out3A,B:out3B,C:out3C,D:out3D},rep:REP3},
- {num:5,kd:'D',intro:['SCENARIO 5 · THE WHITE HOUSE','SATURDAY 27 OCTOBER 1962','BLACK SATURDAY. THE MOST DANGEROUS DAY OF THE CRISIS.'],date:'27 OCT 1962 · 16:00',dshort:'27 OCT',q:'TWO LETTERS, ONE DEADLINE',dc0:2,bgpos:'50% 70%',lines:LINES5,opts:OPTS5,out:{A:out5A,B:out5B,C:out5C,D:out5D},rep:REP5}
+ {num:4,kd:'D',intro:['SCENARIO 4 · THE WHITE HOUSE','SATURDAY 27 OCTOBER 1962','BLACK SATURDAY. THE MOST DANGEROUS DAY OF THE CRISIS.'],date:'27 OCT 1962 · 16:00',dshort:'27 OCT',q:'TWO LETTERS, ONE DEADLINE',dc0:2,bgpos:'50% 70%',lines:LINES5,opts:OPTS5,out:{A:out5A,B:out5B,C:out5C,D:out5D},rep:REP5}
 ];
 /* ---------- input ---------- */
 $('#b-skip').onclick=e=>{e.stopPropagation();skip();};
