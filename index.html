@@ -2318,7 +2318,6 @@ a{color:#B3211E}a:hover{color:#7A1512}
 </div>
 </div>
 <p id="hint">Click or press → to advance · F for full screen · M to mute</p>
-<div id="gate" role="button" tabindex="0" aria-label="Start the presentation with sound"><div class="g-in"><p class="g-k">TOP SECRET · FILE 1962</p><p class="g-t">CUBA 1962</p><p class="g-s">CLICK TO BEGIN</p><p class="g-n">Sound on</p></div></div>
 <nav id="bar" aria-label="Presentation controls">
 <button type="button" id="b-restart" aria-label="Back to the start">⟲ Start</button>
 <button type="button" id="b-prev" aria-label="Previous slide">←</button>
@@ -2398,17 +2397,20 @@ addEventListener('resize',scale);
 const m=/^#s(\d+)$/.exec(location.hash); 
 scale();
 const startAt=m?(+m[1]-1):0;
-const gate=document.getElementById('gate');
 let started=false;
+show(startAt);
+setTimeout(()=>{document.getElementById('hint').style.opacity='0'},4000);
 async function begin(){
   if(started) return; started=true;
-  gate.querySelector('.g-s').textContent='LOADING…';
   await unlock();
-  gate.remove(); show(startAt);
-  setTimeout(()=>{document.getElementById('hint').style.opacity='0'},4000);
+  show(step);
 }
-gate.addEventListener('click',begin);
-gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();begin()}});
+document.addEventListener('click',e=>{
+  if(started) return;
+  const onBtn=e.target.closest&&e.target.closest('#bar');
+  begin();
+  if(!onBtn){e.stopPropagation();e.preventDefault();}
+},true);
 window.__snd=()=>[bufs.filter(Boolean).length,bufs.map(b=>b?b.duration.toFixed(1):'x').join(','),actx&&actx.state,!!cur,muted,step];
 document.getElementById('b-snd').onclick=()=>setMute(!muted);
 
