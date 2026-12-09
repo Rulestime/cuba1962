@@ -2402,7 +2402,7 @@ show(startAt);
 setTimeout(()=>{document.getElementById('hint').style.opacity='0'},4000);
 async function begin(){
   if(started) return; started=true;
-  await unlock();
+  await Promise.race([unlock(),new Promise(r=>setTimeout(r,1500))]);
   show(step);
 }
 document.addEventListener('click',e=>{
